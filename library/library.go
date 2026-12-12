@@ -3,10 +3,10 @@ package library
 import "fmt"
 
 type Book struct {
-	id         string
-	title      string
-	author     string
-	isBorrowed bool
+	Id         string
+	Title      string
+	Author     string
+	IsBorrowed bool
 }
 type Library struct {
 	books map[string]Book
@@ -19,10 +19,10 @@ func NewLibrary() *Library {
 }
 
 func (l *Library) AddBook(book Book) error {
-	if _, exists := l.books[book.id]; exists {
+	if _, exists := l.books[book.Id]; exists {
 		return fmt.Errorf("This book already exists")
 	} else {
-		l.books[book.id] = book
+		l.books[book.Id] = book
 	}
 	return nil
 }
@@ -31,10 +31,10 @@ func (l *Library) BorrowBook(id string) error {
 	if !exists {
 		return fmt.Errorf("Book is not found")
 	}
-	if book.isBorrowed {
+	if book.IsBorrowed {
 		return fmt.Errorf("This book is borrowed")
 	}
-	book.isBorrowed = true
+	book.IsBorrowed = true
 	l.books[id] = book
 	return nil
 }
@@ -43,10 +43,19 @@ func (l *Library) ReturnBook(id string) error {
 	if !exists {
 		return fmt.Errorf("Book is not found")
 	}
-	if !book.isBorrowed {
+	if !book.IsBorrowed {
 		return fmt.Errorf("This book is not borrowed")
 	}
-	book.isBorrowed = false
+	book.IsBorrowed = false
 	l.books[id] = book
 	return nil
+}
+func (l *Library) ListBooks() []Book {
+	var notBorrowed []Book
+	for _, book := range l.books {
+		if !book.IsBorrowed {
+			notBorrowed = append(notBorrowed, book)
+		}
+	}
+	return notBorrowed
 }
