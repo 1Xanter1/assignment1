@@ -122,4 +122,5 @@ func main() {
 	for _, shape := range allShapes {
 		fmt.Printf("%T area: %.2f perimeter: %.2f\n", shape, shape.Area(), shape.Perimeter())
 	}
+
 }
