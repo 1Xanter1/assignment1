@@ -2,7 +2,7 @@ package company
 
 import "fmt"
 
-type Company interface {
+type Employee interface {
 	GetDetails() string
 }
 type FullTimeEmployee struct {
