@@ -48,6 +48,6 @@ func (b *BankAccount) ListTransactions() {
 		return
 	}
 	for _, transaction := range b.Transactions {
-		fmt.Println("%s: %.2f tenge\n", transaction.Type, transaction.Amount)
+		fmt.Printf("%s: %.2f tenge\n", transaction.Type, transaction.Amount)
 	}
 }
