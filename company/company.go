@@ -31,3 +31,25 @@ func (p PartTimeEmployee) GetDetails() string {
 		p.ID, p.Name, p.HourlyRate, p.HoursWorked,
 	)
 }
+
+type Company struct {
+	employees map[uint64]Employee
+}
+
+func NewCompany() *Company {
+	return &Company{
+		employees: make(map[uint64]Employee),
+	}
+}
+func (c *Company) AddEmployee(id uint64, e Employee) error {
+	if _, exists := c.employees[id]; exists {
+		return fmt.Errorf("Employee with id %d already exists", id)
+	}
+	c.employees[id] = e
+	return nil
+}
+func (c *Company) ListEmployees() {
+	for _, e := range c.employees {
+		fmt.Println(e.GetDetails())
+	}
+}
