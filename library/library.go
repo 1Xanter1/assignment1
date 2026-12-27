@@ -50,7 +50,7 @@ func (l *Library) ReturnBook(id string) error {
 	l.books[id] = book
 	return nil
 }
-func (l *Library) ListBooks() []Book {
+func (l *Library) ListAvailableBooks() []Book {
 	var notBorrowed []Book
 	for _, book := range l.books {
 		if !book.IsBorrowed {
